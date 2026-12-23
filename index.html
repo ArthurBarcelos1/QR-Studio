@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="Crie QR codes personalizados para links, Wi-Fi, contatos, eventos e muito mais.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>QR Studio</title>
+    <link rel="manifest" href="./assets/manifest.webmanifest">
+    <link rel="icon" href="./assets/icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <script src="./assets/js/vendor/qrcode.min.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="creator-section" aria-label="Criador de QR code">
+        <div class="creator-layout">
+          <section class="editor-panel" aria-labelledby="editor-title">
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+              <div><h3 id="editor-title">Escolha o tipo</h3><p>O que você quer compartilhar?</p></div>
+            </div>
+            <label class="field-label" for="qrType">Formato do QR code</label>
+            <select id="qrType" class="select-control">
+              <optgroup label="Links e conteúdo">
+                <option value="website">Site ou link</option>
+                <option value="event">Evento</option>
+                <option value="image">Imagem</option>
+                <option value="social">Rede social</option>
+                <option value="video">Vídeo</option>
+                <option value="app">Link de app</option>
+                <option value="pdf">PDF</option>
+                <option value="feedback">Feedback</option>
+                <option value="multilink">Multilink</option>
+              </optgroup>
+              <optgroup label="Contato e utilidades">
+                <option value="email">E-mail</option>
+                <option value="sms">SMS</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="vcard">Cartão de visita (vCard)</option>
+                <option value="wifi">Wi-Fi</option>
+                <option value="location">Localização</option>
+                <option value="payment">Pagamento</option>
+              </optgroup>
+            </select>
+
+            <div id="dynamicFields" class="dynamic-fields"></div>
+
+            <div class="divider"></div>
+            <div class="panel-heading customize-heading">
+              <span class="step-number">02</span>
+              <div><h3>Deixe com a sua cara</h3><p>Cores, tamanho e um toque pessoal.</p></div>
+            </div>
+            <div class="color-row">
+              <label class="color-control"><span>Cor do código</span><span class="color-picker-wrap"><input id="darkColor" type="color" value="#173d35" aria-label="Cor do código"><code id="darkColorValue">#173D35</code></span></label>
+              <label class="color-control"><span>Cor do fundo</span><span class="color-picker-wrap"><input id="lightColor" type="color" value="#ffffff" aria-label="Cor do fundo"><code id="lightColorValue">#FFFFFF</code></span></label>
+            </div>
+            <label class="field-label size-label" for="qrSize">Tamanho <span id="sizeValue">280 px</span></label>
+            <input id="qrSize" class="range-control" type="range" min="160" max="400" step="20" value="280">
+            <label class="field-label logo-label" for="logoFile">Logo no centro <span class="optional-tag">OPCIONAL</span></label>
+            <div class="upload-wrap">
+              <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="upload-icon" aria-hidden="true">＋</span>
+              <span id="logoName">Adicionar imagem (PNG, JPG ou WebP)</span>
+            </div>
+            <button id="generateButton" class="generate-button" type="button">Gerar meu QR code <span aria-hidden="true">↗</span></button>
+          </section>
+
+          <aside class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-topline"><span id="preview-title">PRÉVIA</span></div>
+            <div class="qr-stage">
+              <div class="qr-frame"><div id="qrcode" aria-label="Prévia do QR code"></div></div>
+              <div id="qrError" class="qr-error" role="status" aria-live="polite">Carregando gerador de QR code…</div>
+            </div>
+            <div class="preview-caption"><b id="previewName">Seu QR code</b><span id="previewDescription">Aponte a câmera para testar</span></div>
+            <div class="preview-actions">
+              <button id="downloadButton" class="download-button" type="button" disabled><span aria-hidden="true">↓</span> Baixar PNG</button>
+              <button id="copyButton" class="copy-button" type="button" disabled><span aria-hidden="true">▢</span> Copiar conteúdo</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
